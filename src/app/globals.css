@@ -1,0 +1,139 @@
+@import "tailwindcss";
+
+:root {
+  /* Core Brand Tokens */
+  --deep-forest: #1E1B1D;             /* Charcoal */
+  --warm-ivory: #F7F3EE;              /* Warm Ivory */
+  --forest-mist: #302936;             /* Deep Plum */
+  --sage: #C9BEB3;                    /* Soft Taupe */
+  --terracotta: #B86F62;              /* Muted Terracotta */
+  --stone: #B89A9F;                   /* Dusty Rose */
+
+  /* Functional Tints & Variants (Softened for Reduced Eye-Strain) */
+  --deep-forest-hover: #292528;       
+  --deep-forest-muted: rgba(201, 190, 179, 0.15);    /* Soft taupe border opacity */
+
+  --warm-ivory-light: #fcfaf7;        
+  --warm-ivory-dark: #ebe4db;         
+
+  /* Softened secondary text (Warm Dusty Taupe instead of bright white) */
+  --forest-mist-light: #C9BEB3;       /* Soft Taupe for relaxed paragraph reading */
+  --forest-mist-subtle: rgba(201, 190, 179, 0.08);   /* Subdued fill for badges */
+
+  --sage-light: #B89A9F;              /* Dusty rose highlight tint */
+  --sage-subtle: rgba(201, 190, 179, 0.12);           
+
+  --terracotta-hover: #a25c50;        
+  --terracotta-subtle: rgba(184, 111, 98, 0.15);     
+
+  --stone-light: #d8c8cb;             
+  --stone-dark: #987a80;             
+}
+
+/*
+  Tailwind v4 only generates a utility class for a token declared inside
+  @theme (namespaced --color-*, --radius-*, --font-*). Plain :root
+  variables above don't do that on their own.
+*/
+@theme {
+  --color-deep-forest: var(--deep-forest);
+  --color-deep-forest-hover: var(--deep-forest-hover);
+  --color-deep-forest-muted: var(--deep-forest-muted);
+
+  --color-warm-ivory: var(--warm-ivory);
+  --color-warm-ivory-light: var(--warm-ivory-light);
+  --color-warm-ivory-dark: var(--warm-ivory-dark);
+
+  --color-forest-mist: var(--forest-mist);
+  --color-forest-mist-light: var(--forest-mist-light);
+  --color-forest-mist-subtle: var(--forest-mist-subtle);
+
+  --color-sage: var(--sage);
+  --color-sage-light: var(--sage-light);
+  --color-sage-subtle: var(--sage-subtle);
+
+  --color-terracotta: var(--terracotta);
+  --color-terracotta-hover: var(--terracotta-hover);
+  --color-terracotta-subtle: var(--terracotta-subtle);
+
+  --color-stone: var(--stone);
+  --color-stone-light: var(--stone-light);
+  --color-stone-dark: var(--stone-dark);
+
+  /* Powers `rounded-brand` */
+  --radius-brand: 0.75rem;
+
+  /* Powers `font-heading` / `font-body` used in the hero, plus
+     `font-serif` / `font-sans` if referenced elsewhere in the app */
+  --font-heading: var(--font-heading-serif), serif;
+  --font-body: var(--font-body-sans), sans-serif;
+  --font-serif: var(--font-heading-serif), serif;
+  --font-sans: var(--font-body-sans), sans-serif;
+}
+
+@layer base {
+  body {
+    background-color: var(--warm-ivory);
+    color: var(--deep-forest);
+    font-family: var(--font-body-sans), sans-serif;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading-serif), serif;
+  }
+}
+/* --- Hero motion system ---------------------------------------------- */
+@keyframes glow-drift-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-4%, 4%) scale(1.08); }
+}
+
+@keyframes glow-drift-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(5%, -3%) scale(1.1); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@layer utilities {
+  .animate-glow-drift-a {
+    animation: glow-drift-a 18s ease-in-out infinite;
+  }
+  .animate-glow-drift-b {
+    animation: glow-drift-b 22s ease-in-out infinite;
+  }
+  .animate-float {
+    animation: float 5s ease-in-out infinite;
+  }
+  /* One-shot sweep across the hero photo on page load. Position is
+     animated directly by framer-motion in the component; this class
+     just supplies the gradient look. */
+  .light-sweep {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(247, 243, 238, 0.15) 20%,
+      rgba(247, 243, 238, 0.35) 50%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+}
+
+@keyframes progress-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+ 
+.animate-progress-fill {
+  animation: progress-fill 7s linear forwards;
+}
